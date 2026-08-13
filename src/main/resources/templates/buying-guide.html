@@ -17,6 +17,7 @@
 <body>
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
     <div class="container">
 
         <a class="navbar-brand"
@@ -24,7 +25,7 @@
             MacBook Neo
         </a>
 
-        <div class="navbar-nav">
+        <div class="navbar-nav ms-auto align-items-center">
 
             <a class="nav-link"
                th:href="@{/}">
@@ -47,19 +48,63 @@
             </a>
 
             <a class="nav-link"
+               th:if="${isStaff or isAdmin}"
                th:href="@{/products/new}">
                 Add MacBook
             </a>
 
+            <a class="nav-link"
+               th:if="${isAdmin}"
+               th:href="@{/admin}">
+                Admin
+            </a>
+
+            <a class="nav-link"
+               th:if="${!loggedIn}"
+               th:href="@{/register}">
+                Register
+            </a>
+
+            <a class="nav-link"
+               th:if="${!loggedIn}"
+               th:href="@{/login}">
+                Login
+            </a>
+
+            <span class="navbar-text ms-3 me-3"
+                  th:if="${loggedIn}">
+                Signed in as
+                <strong th:text="${currentUsername}">
+                    user
+                </strong>
+            </span>
+
+            <form
+                th:if="${loggedIn}"
+                th:action="@{/logout}"
+                method="post"
+                class="d-inline">
+
+                <button
+                    type="submit"
+                    class="btn btn-outline-light btn-sm">
+                    Logout
+                </button>
+
+            </form>
+
         </div>
 
     </div>
+
 </nav>
 
 
 <main class="container py-5">
 
-    <h1>MacBook Buying Guide</h1>
+    <h1>
+        MacBook Buying Guide
+    </h1>
 
     <p class="lead">
         Choosing the right MacBook depends on how you plan to use it.
@@ -78,14 +123,13 @@
                     </h2>
 
                     <p>
-                        An excellent choice for everyday use,
-                        school, web development, productivity,
-                        and portability.
+                        Ideal for daily use, education,
+                        web creation, productivity, and travel.
                     </p>
 
                     <p class="text-muted mb-0">
-                        Best for students and users who want
-                        a lightweight laptop for daily tasks.
+                        Ideal for students and customers who want
+                        a light-weight laptop for everyday activities.
                     </p>
 
                 </div>
@@ -106,14 +150,14 @@
                     </h2>
 
                     <p>
-                        Designed to handle heavier workloads such as
-                        professional development, video editing,
-                        and creative applications.
+                       Designed for heavy workloads like 
+                       professional growth, editing videos, 
+                       and creative applications.
                     </p>
 
                     <p class="text-muted mb-0">
-                        Best for users who need more performance
-                        for demanding workloads.
+                        Great for those who want more performance
+                        for challenging tasks.
                     </p>
 
                 </div>

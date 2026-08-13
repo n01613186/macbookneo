@@ -36,7 +36,11 @@ public class ProductService {
     }
 
     public Product saveProduct(Product product) {
-        return productRepository.save(product);
+    return productRepository.save(product);
+}
+
+public void deleteProduct(Long id) {
+    productRepository.deleteById(id);
     }
 
     public Page<Product> getProducts(

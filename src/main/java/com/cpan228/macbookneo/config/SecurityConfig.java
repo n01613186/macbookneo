@@ -3,7 +3,6 @@ package com.cpan228.macbookneo.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 
@@ -17,38 +16,59 @@ public class SecurityConfig {
         http
             .authorizeHttpRequests(auth -> auth
 
-                // Public informational pages
+                // Public pages
                 .requestMatchers(
                     "/",
+                    "/login",
+                    "/register",
                     "/about",
                     "/buying-guide",
-                    "/register",
                     "/css/**",
                     "/js/**",
                     "/images/**"
                 ).permitAll()
 
-                // Creating products will eventually be STAFF/ADMIN only
-                .requestMatchers("/products/new")
-                    .hasAnyRole("STAFF", "ADMIN")
+                // Admin area - ADMIN only
+                .requestMatchers("/admin/**")
+                .hasRole("ADMIN")
 
-                .requestMatchers(HttpMethod.POST, "/products")
-                    .hasAnyRole("STAFF", "ADMIN")
+                // Add Product - STAFF or ADMIN only
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/products/new"
+                ).hasAnyRole("STAFF", "ADMIN")
 
-                // Product catalog/details are public
-                .requestMatchers(HttpMethod.GET, "/products/**")
-                    .permitAll()
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/products"
+                ).hasAnyRole("STAFF", "ADMIN")
 
-                // Everything else needs login
+                // Public product browsing
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/products"
+                ).permitAll()
+
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/products/*"
+                ).permitAll()
+
+                // Everything else requires login
                 .anyRequest()
-                    .authenticated()
+                .authenticated()
             )
 
-            // Keep Spring's default login page for now
-            .formLogin(Customizer.withDefaults())
+            .formLogin(form -> form
+                .loginPage("/login")
+                .loginProcessingUrl("/login")
+                .defaultSuccessUrl("/", true)
+                .failureUrl("/login?error")
+                .permitAll()
+            )
 
             .logout(logout -> logout
-                .logoutSuccessUrl("/")
+                .logoutSuccessUrl("/login?logout")
                 .permitAll()
             );
 

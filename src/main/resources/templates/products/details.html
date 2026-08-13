@@ -28,7 +28,7 @@
             MacBook Neo
         </a>
 
-        <div class="navbar-nav">
+        <div class="navbar-nav ms-auto align-items-center">
 
             <a class="nav-link"
                th:href="@{/}">
@@ -50,10 +50,62 @@
                 Buying Guide
             </a>
 
+
+            <!-- STAFF or ADMIN -->
             <a class="nav-link"
+               th:if="${isStaff or isAdmin}"
                th:href="@{/products/new}">
                 Add MacBook
             </a>
+
+
+            <!-- ADMIN only -->
+            <a class="nav-link"
+               th:if="${isAdmin}"
+               th:href="@{/admin}">
+                Admin
+            </a>
+
+
+            <!-- Logged out -->
+            <a class="nav-link"
+               th:if="${!loggedIn}"
+               th:href="@{/register}">
+                Register
+            </a>
+
+            <a class="nav-link"
+               th:if="${!loggedIn}"
+               th:href="@{/login}">
+                Login
+            </a>
+
+
+            <!-- Logged in -->
+            <span class="navbar-text ms-3 me-3"
+                  th:if="${loggedIn}">
+
+                Signed in as
+                <strong th:text="${currentUsername}">
+                    user
+                </strong>
+
+            </span>
+
+
+            <form
+                th:if="${loggedIn}"
+                th:action="@{/logout}"
+                method="post"
+                class="d-inline">
+
+                <button
+                    type="submit"
+                    class="btn btn-outline-light btn-sm">
+                    Logout
+                </button>
+
+            </form>
 
         </div>
 
@@ -72,8 +124,10 @@
 
                 <div class="card-body p-4">
 
-                    <div class="d-flex justify-content-between
-                                align-items-start mb-3">
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-start
+                                mb-3">
 
                         <div>
 
@@ -107,42 +161,34 @@
 
                             <p>
                                 <strong>Category:</strong>
-
                                 <span th:text="${product.category}">
                                 </span>
                             </p>
 
                             <p>
                                 <strong>Chip:</strong>
-
                                 <span th:text="${product.chip}">
                                 </span>
                             </p>
 
                             <p>
                                 <strong>Screen Size:</strong>
-
                                 <span th:text="${product.screenSize}">
                                 </span>
-
                                 inches
                             </p>
 
                             <p>
                                 <strong>Memory:</strong>
-
                                 <span th:text="${product.memoryGb}">
                                 </span>
-
                                 GB
                             </p>
 
                             <p>
                                 <strong>Storage:</strong>
-
                                 <span th:text="${product.storageGb}">
                                 </span>
-
                                 GB
                             </p>
 
@@ -155,20 +201,22 @@
                                 <strong>Price:</strong>
 
                                 $<span
-                                    th:text="${#numbers.formatDecimal(product.price, 1, 2)}">
+                                    th:text="${#numbers.formatDecimal(
+                                        product.price,
+                                        1,
+                                        2
+                                    )}">
                                 </span>
                             </p>
 
                             <p>
                                 <strong>Stock:</strong>
-
                                 <span th:text="${product.stockQuantity}">
                                 </span>
                             </p>
 
                             <p>
                                 <strong>Status:</strong>
-
                                 <span th:text="${product.status}">
                                 </span>
                             </p>
@@ -206,17 +254,15 @@
                         <a
                             th:href="@{/products}"
                             class="btn btn-dark">
-
                             Back to Catalog
-
                         </a>
 
+                        <!-- STAFF or ADMIN only -->
                         <a
+                            th:if="${isStaff or isAdmin}"
                             th:href="@{/products/new}"
                             class="btn btn-outline-dark">
-
                             Add Another MacBook
-
                         </a>
 
                     </div>

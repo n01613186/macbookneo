@@ -18,6 +18,7 @@
 <body>
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
     <div class="container">
 
         <a class="navbar-brand"
@@ -25,7 +26,7 @@
             MacBook Neo
         </a>
 
-        <div class="navbar-nav">
+        <div class="navbar-nav ms-auto align-items-center">
 
             <a class="nav-link"
                th:href="@{/}">
@@ -47,14 +48,67 @@
                 Buying Guide
             </a>
 
+
+            <!-- STAFF or ADMIN -->
             <a class="nav-link"
+               th:if="${isStaff or isAdmin}"
                th:href="@{/products/new}">
                 Add MacBook
             </a>
 
+
+            <!-- ADMIN only -->
+            <a class="nav-link"
+               th:if="${isAdmin}"
+               th:href="@{/admin}">
+                Admin
+            </a>
+
+
+            <!-- Logged out -->
+            <a class="nav-link"
+               th:if="${!loggedIn}"
+               th:href="@{/register}">
+                Register
+            </a>
+
+            <a class="nav-link"
+               th:if="${!loggedIn}"
+               th:href="@{/login}">
+                Login
+            </a>
+
+
+            <!-- Logged in -->
+            <span class="navbar-text ms-3 me-3"
+                  th:if="${loggedIn}">
+
+                Signed in as
+                <strong th:text="${currentUsername}">
+                    user
+                </strong>
+
+            </span>
+
+
+            <form
+                th:if="${loggedIn}"
+                th:action="@{/logout}"
+                method="post"
+                class="d-inline">
+
+                <button
+                    type="submit"
+                    class="btn btn-outline-light btn-sm">
+                    Logout
+                </button>
+
+            </form>
+
         </div>
 
     </div>
+
 </nav>
 
 
@@ -71,14 +125,18 @@
             </h1>
 
             <p class="text-muted mb-0">
-                Browse and compare MacBook configurations
-                available in the catalog.
+               Browse and compare the available MacBook
+            configurations in the catalogue.
             </p>
 
         </div>
 
-        <a th:href="@{/products/new}"
-           class="btn btn-dark">
+
+        <!-- Only STAFF and ADMIN can add -->
+        <a
+            th:if="${isStaff or isAdmin}"
+            th:href="@{/products/new}"
+            class="btn btn-dark">
 
             Add MacBook
 
@@ -87,13 +145,14 @@
     </div>
 
 
-    <!-- Filters and Sorting -->
+    <!-- Filters -->
     <div class="card shadow-sm mb-4">
 
         <div class="card-body">
 
-            <form method="get"
-                  th:action="@{/products}">
+            <form
+                method="get"
+                th:action="@{/products}">
 
                 <div class="row g-3 align-items-end">
 
@@ -101,9 +160,12 @@
                     <!-- Category -->
                     <div class="col-lg-3 col-md-6">
 
-                        <label for="category"
-                               class="form-label">
+                        <label
+                            for="category"
+                            class="form-label">
+
                             Category
+
                         </label>
 
                         <select
@@ -130,9 +192,12 @@
                     <!-- Chip -->
                     <div class="col-lg-3 col-md-6">
 
-                        <label for="chip"
-                               class="form-label">
+                        <label
+                            for="chip"
+                            class="form-label">
+
                             Chip
+
                         </label>
 
                         <select
@@ -156,12 +221,15 @@
                     </div>
 
 
-                    <!-- Sort By -->
+                    <!-- Sort -->
                     <div class="col-lg-2 col-md-6">
 
-                        <label for="sort"
-                               class="form-label">
+                        <label
+                            for="sort"
+                            class="form-label">
+
                             Sort By
+
                         </label>
 
                         <select
@@ -195,9 +263,12 @@
                     <!-- Direction -->
                     <div class="col-lg-2 col-md-6">
 
-                        <label for="direction"
-                               class="form-label">
+                        <label
+                            for="direction"
+                            class="form-label">
+
                             Direction
+
                         </label>
 
                         <select
@@ -258,19 +329,20 @@
     </div>
 
 
-    <!-- No Products -->
+    <!-- No products -->
     <div
         th:if="${productPage.empty}"
         class="alert alert-secondary">
 
-        No MacBooks matched your selected filters.
+       No MacBooks matched your search criteria.
 
     </div>
 
 
     <!-- Product Cards -->
-    <div class="row g-4"
-         th:if="${!productPage.empty}">
+    <div
+        class="row g-4"
+        th:if="${!productPage.empty}">
 
         <div
             class="col-lg-6"
@@ -280,27 +352,30 @@
 
                 <div class="card-body p-4">
 
-                    <!-- Product Header -->
                     <div class="d-flex
                                 justify-content-between
                                 align-items-start
                                 gap-3 mb-2">
 
-                        <h2 class="h4 mb-0"
+                        <h2
+                            class="h4 mb-0"
                             th:text="${product.name}">
+
                             MacBook
+
                         </h2>
 
                         <span
                             class="badge text-bg-dark"
                             th:text="${product.status}">
+
                             AVAILABLE
+
                         </span>
 
                     </div>
 
 
-                    <!-- Category and Chip -->
                     <p class="text-muted">
 
                         <span th:text="${product.category}">
@@ -314,7 +389,6 @@
                     </p>
 
 
-                    <!-- Specifications -->
                     <div class="row">
 
                         <div class="col-sm-6">
@@ -371,7 +445,6 @@
                     </div>
 
 
-                    <!-- Price -->
                     <h3 class="h4 mt-3 mb-3">
 
                         $<span
@@ -385,7 +458,6 @@
                     </h3>
 
 
-                    <!-- Details Button -->
                     <a
                         th:href="@{/products/{id}(id=${product.id})}"
                         class="btn btn-outline-dark">
@@ -492,7 +564,6 @@
     </nav>
 
 
-    <!-- Product Count -->
     <p class="text-center text-muted mt-3">
 
         Showing

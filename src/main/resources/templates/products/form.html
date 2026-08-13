@@ -18,6 +18,7 @@
 <body>
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
     <div class="container">
 
         <a class="navbar-brand"
@@ -25,7 +26,7 @@
             MacBook Neo
         </a>
 
-        <div class="navbar-nav">
+        <div class="navbar-nav ms-auto align-items-center">
 
             <a class="nav-link"
                th:href="@{/}">
@@ -52,9 +53,40 @@
                 Add MacBook
             </a>
 
+            <a class="nav-link"
+               th:if="${isAdmin}"
+               th:href="@{/admin}">
+                Admin
+            </a>
+
+            <span class="navbar-text ms-3 me-3"
+                  th:if="${loggedIn}">
+
+                Signed in as
+                <strong th:text="${currentUsername}">
+                    user
+                </strong>
+
+            </span>
+
+            <form
+                th:if="${loggedIn}"
+                th:action="@{/logout}"
+                method="post"
+                class="d-inline">
+
+                <button
+                    type="submit"
+                    class="btn btn-outline-light btn-sm">
+                    Logout
+                </button>
+
+            </form>
+
         </div>
 
     </div>
+
 </nav>
 
 
@@ -66,7 +98,9 @@
 
             <div class="mb-4">
 
-                <h1>Add a MacBook</h1>
+                <h1>
+                    Add a MacBook
+                </h1>
 
                 <p class="text-muted">
                     Add a new MacBook configuration to the product catalog.
@@ -81,11 +115,12 @@
                 method="post">
 
 
-                <!-- Product Name -->
+                <!-- Item Name -->
                 <div class="mb-3">
 
-                    <label for="name"
-                           class="form-label">
+                    <label
+                        for="name"
+                        class="form-label">
                         Product Name
                     </label>
 
@@ -106,11 +141,12 @@
                 </div>
 
 
-                <!-- Category -->
+                <!-- The Category -->
                 <div class="mb-3">
 
-                    <label for="category"
-                           class="form-label">
+                    <label
+                        for="category"
+                        class="form-label">
                         Category
                     </label>
 
@@ -144,8 +180,9 @@
                 <!-- Chip -->
                 <div class="mb-3">
 
-                    <label for="chip"
-                           class="form-label">
+                    <label
+                        for="chip"
+                        class="form-label">
                         Chip
                     </label>
 
@@ -178,11 +215,12 @@
 
                 <div class="row">
 
-                    <!-- Screen Size -->
+                    <!-- The Screen Size -->
                     <div class="col-md-6 mb-3">
 
-                        <label for="screenSize"
-                               class="form-label">
+                        <label
+                            for="screenSize"
+                            class="form-label">
                             Screen Size (inches)
                         </label>
 
@@ -207,8 +245,9 @@
                     <!-- Memory -->
                     <div class="col-md-6 mb-3">
 
-                        <label for="memoryGb"
-                               class="form-label">
+                        <label
+                            for="memoryGb"
+                            class="form-label">
                             Memory (GB)
                         </label>
 
@@ -236,8 +275,9 @@
                     <!-- Storage -->
                     <div class="col-md-6 mb-3">
 
-                        <label for="storageGb"
-                               class="form-label">
+                        <label
+                            for="storageGb"
+                            class="form-label">
                             Storage (GB)
                         </label>
 
@@ -261,8 +301,9 @@
                     <!-- Price -->
                     <div class="col-md-6 mb-3">
 
-                        <label for="price"
-                               class="form-label">
+                        <label
+                            for="price"
+                            class="form-label">
                             Price ($)
                         </label>
 
@@ -291,8 +332,9 @@
                     <!-- Stock -->
                     <div class="col-md-6 mb-3">
 
-                        <label for="stockQuantity"
-                               class="form-label">
+                        <label
+                            for="stockQuantity"
+                            class="form-label">
                             Stock Quantity
                         </label>
 
@@ -316,8 +358,9 @@
                     <!-- Status -->
                     <div class="col-md-6 mb-3">
 
-                        <label for="status"
-                               class="form-label">
+                        <label
+                            for="status"
+                            class="form-label">
                             Status
                         </label>
 
@@ -350,11 +393,12 @@
                 </div>
 
 
-                <!-- Description -->
+                <!-- It's Description -->
                 <div class="mb-4">
 
-                    <label for="description"
-                           class="form-label">
+                    <label
+                        for="description"
+                        class="form-label">
                         Description
                     </label>
 
@@ -376,7 +420,6 @@
                 </div>
 
 
-                <!-- Buttons -->
                 <div class="d-flex gap-2">
 
                     <button

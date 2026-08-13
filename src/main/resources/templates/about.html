@@ -17,6 +17,7 @@
 <body>
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
     <div class="container">
 
         <a class="navbar-brand"
@@ -24,7 +25,7 @@
             MacBook Neo
         </a>
 
-        <div class="navbar-nav">
+        <div class="navbar-nav ms-auto align-items-center">
 
             <a class="nav-link"
                th:href="@{/}">
@@ -46,14 +47,67 @@
                 Buying Guide
             </a>
 
+
+            <!-- STAFF or ADMIN -->
             <a class="nav-link"
+               th:if="${isStaff or isAdmin}"
                th:href="@{/products/new}">
                 Add MacBook
             </a>
 
+
+            <!-- ADMIN only -->
+            <a class="nav-link"
+               th:if="${isAdmin}"
+               th:href="@{/admin}">
+                Admin
+            </a>
+
+
+            <!-- Logged out -->
+            <a class="nav-link"
+               th:if="${!loggedIn}"
+               th:href="@{/register}">
+                Register
+            </a>
+
+            <a class="nav-link"
+               th:if="${!loggedIn}"
+               th:href="@{/login}">
+                Login
+            </a>
+
+
+            <!-- Logged in -->
+            <span class="navbar-text ms-3 me-3"
+                  th:if="${loggedIn}">
+
+                Signed in as
+                <strong th:text="${currentUsername}">
+                    user
+                </strong>
+
+            </span>
+
+
+            <form
+                th:if="${loggedIn}"
+                th:action="@{/logout}"
+                method="post"
+                class="d-inline">
+
+                <button
+                    type="submit"
+                    class="btn btn-outline-light btn-sm">
+                    Logout
+                </button>
+
+            </form>
+
         </div>
 
     </div>
+
 </nav>
 
 
@@ -64,18 +118,18 @@
     </h1>
 
     <p class="lead">
-        MacBook Neo is a Spring Boot-based educational product catalog.
+       The MacBook Neo is a Spring Boot-powered educational product catalogue.
     </p>
 
     <p>
-        The application allows users to explore MacBook products,
-        compare specifications, browse the catalog,
-        and view detailed product information.
+       Users may use the app to discover more about MacBook items, 
+       compare features, browse the catalogue, and view more 
+       detailed product information.
     </p>
 
     <p>
-        Users can also enter new MacBook configurations
-        into the catalogue using a verified form.
+        Staff and administrators can set up new MacBook configurations, 
+        while administrators can manage items and user accounts.
     </p>
 
     <p>
