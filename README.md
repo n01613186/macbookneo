@@ -51,7 +51,7 @@ The application offers a listing of MacBook configurations, which allows users t
 On macOS or Linux:
 
 ```bash
-./mvnw spring-boot:run
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
 Then open:
@@ -120,6 +120,7 @@ ADMIN users can:
 - Delete products
 
 ## Demo Accounts
+
 For testing purposes, the program automatically generates ADMIN and STAFF accounts.
 
 ### ADMIN
@@ -155,7 +156,11 @@ All passwords are protected by encryption with BCrypt before being stored in the
 
 ## Database
 
-The application uses an H2 file database for persistent storage.
+The application supports different database environments using Spring profiles.
+
+### Development Database
+
+The `dev` profile uses an in-memory H2 database.
 
 Sample product data is loaded from:
 
@@ -172,9 +177,19 @@ http://localhost:8080/h2-console
 Database connection:
 
 ```text
-JDBC URL: jdbc:h2:file:./data/macbookneo
+JDBC URL: jdbc:h2:mem:macbookneo
 Username: sa
 Password: leave blank
+```
+
+### Production Database
+
+The `prod` profile uses a persistent MySQL database.
+
+The MySQL database is:
+
+```text
+macbookneo
 ```
 
 ## Additional Technologies Used for Deliverable 2
@@ -206,9 +221,123 @@ Development work includes:
 https://github.com/n01613186/macbookneo
 ```
 
+## Deliverable 3 Features
+
+- YAML-based application configuration
+- Multiple Spring profiles
+- Development profile using H2
+- Production profile using MySQL
+- Profile switching without changing Java code
+- Environment variables used for MySQL credentials
+- Separate configuration files for development and production
+
+## Configuration Files
+
+The application now uses YAML configuration files instead of `application.properties`.
+
+```text
+src/main/resources/
+├── application.yml
+├── application-dev.yml
+└── application-prod.yml
+```
+
+`application.yml` contains the common application settings.
+
+`application-dev.yml` contains the development settings using H2.
+
+`application-prod.yml` contains the production settings using MySQL.
+
+## Development Profile
+
+The development profile uses the in-memory H2 database.
+
+Run the application with:
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
+Then open:
+
+```text
+http://localhost:8080
+```
+
+The H2 console is available at:
+
+```text
+http://localhost:8080/h2-console
+```
+
+Use:
+
+```text
+JDBC URL: jdbc:h2:mem:macbookneo
+Username: sa
+Password: leave blank
+```
+
+## Production Profile
+
+The production profile uses MySQL.
+
+Create the MySQL database:
+
+```sql
+CREATE DATABASE macbookneo;
+```
+
+Set the database environment variables before running the application:
+
+```bash
+export DB_USERNAME=root
+export DB_PASSWORD='your_mysql_password'
+export DB_NAME=macbookneo
+```
+
+The production configuration can use these environment variables:
+
+```text
+DB_HOST
+DB_PORT
+DB_NAME
+DB_USERNAME
+DB_PASSWORD
+```
+
+Run the application with the production profile:
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=prod
+```
+
+The production profile connects to:
+
+```text
+jdbc:mysql://localhost:3306/macbookneo
+```
+
+The MySQL username and password are provided through environment variables instead of being hard-coded in the Java source code.
+
+## Switching Profiles
+
+The application can switch between environments without changing Java source code.
+
+Development:
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
+Production:
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=prod
+```
+
 ## Disclaimer
 
-MacBook Neo is an unauthorized academic project designed for a web application 
-development class.
+MacBook Neo is an unauthorized academic project designed for a web application development class.
 
 This project is not associated or has been authorized by Apple Inc.
